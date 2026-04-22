@@ -1,0 +1,16 @@
+{
+  "name": "fuelshare-mvp",
+  "private": true,
+  "version": "1.0.0",
+  "workspaces": [
+    "services/api",
+    "apps/mobile",
+    "apps/web-share"
+  ],
+  "scripts": {
+    "install:all": "npm install --workspaces",
+    "dev:api": "npm run dev -w services/api",
+    "dev:mobile": "npm run start -w apps/mobile",
+    "dev:web": "npm run dev -w apps/web-share"
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "info": {
+    "name": "FuelShare API",
+    "_postman_id": "fuelshare-mvp",
+    "description": "MVP APIs including TripShare security flow.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [{ "key": "baseUrl", "value": "http://localhost:4000" }],
+  "item": [
+    {
+      "name": "Health",
+      "request": { "method": "GET", "url": "{{baseUrl}}/health" }
+    },
+    {
+      "name": "Create Pool",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/api/pools",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"driverId\":\"<id>\",\"routeStart\":\"A\",\"routeEnd\":\"B\",\"startGeo\":{\"lat\":41.0,\"lng\":-73.5},\"endGeo\":{\"lat\":40.7,\"lng\":-74.0},\"departureTime\":\"2026-04-21T08:00:00.000Z\",\"frequency\":\"daily\",\"seatsAvailable\":3,\"pricePerSeat\":15,\"estFuelCost\":40}"
+        }
+      }
+    },
+    {
+      "name": "Match Pools",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/api/pools/match",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"startGeo\":{\"lat\":41.05,\"lng\":-73.53},\"endGeo\":{\"lat\":40.75,\"lng\":-73.98},\"minSimilarity\":80}"
+        }
+      }
+    },
+    {
+      "name": "Create TripShare",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/api/tripshares",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"rideId\":\"<rideId>\",\"sharerId\":\"<riderId>\",\"sharees\":[{\"type\":\"sms\",\"value\":\"+12035550123\"}]}"
+        }
+      }
+    },
+    {
+      "name": "View TripShare Meta",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/tripshares/view/<tripShareId>?token=<token>"
+      }
+    },
+    {
+      "name": "Revoke TripShare",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/api/tripshares/<tripShareId>/revoke",
+        "body": { "mode": "raw", "raw": "{\"actorId\":\"<riderId>\"}" }
+      }
+    }
+  ]
+}
